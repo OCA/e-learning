@@ -22,6 +22,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [website_sale_slides_order_line_link](website_sale_slides_order_line_link/) | 17.0.1.0.3 |  | Link sales order lines to slide channel participations in sold courses.
+[website_slides_attendees_completed_time](website_slides_attendees_completed_time/) | 17.0.1.0.0 |  | Show course completed time in attendee views
 
 [//]: # (end addons)
 

@@ -1,8 +1,9 @@
 [project]
 name = "odoo-addons-oca-e-learning"
-version = "17.0.20250516.0"
+version = "17.0.20261201.0"
 dependencies = [
     "odoo-addon-website_sale_slides_order_line_link>=17.0dev,<17.1dev",
+    "odoo-addon-website_slides_attendees_completed_time>=17.0dev,<17.1dev",
 ]
 classifiers=[
     "Programming Language :: Python",
