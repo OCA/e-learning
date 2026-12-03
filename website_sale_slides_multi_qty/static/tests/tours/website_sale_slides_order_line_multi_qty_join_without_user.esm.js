@@ -27,7 +27,8 @@ registry
             },
             {
                 content: "Complete, vote and uncomplete a course slide",
-                trigger: 'a[title="How To Cook Humans"]',
+                trigger:
+                    '.o_wslides_lesson_card a.card-title:text("How To Cook Humans")',
                 run: async (helpers) => {
                     const slideId = Number(
                         new URL(helpers.anchor.href).pathname.match(/-(\d+)$/)?.[1]
