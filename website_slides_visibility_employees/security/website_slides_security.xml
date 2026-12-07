@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 Graeme Gellatly <gdgellatly@gmail.com>
+    License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+-->
+<odoo>
+    <!--
+        Stock portal/user rules only allow public/connected/link.
+        Grant internal users read on published courses marked "Internal Users".
+        Portal keeps the stock rule and therefore cannot see these courses
+        unless already a member/invitee.
+    -->
+    <record id="rule_slide_channel_visibility_employees" model="ir.rule">
+        <field name="name">
+            Channel: internal user: published employees visibility
+        </field>
+        <field name="model_id" ref="website_slides.model_slide_channel" />
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        <field name="domain_force">
+            [('website_published', '=', True), ('visibility', '=', 'employees')]
+        </field>
+        <field name="perm_unlink" eval="0" />
+        <field name="perm_write" eval="0" />
+        <field name="perm_read" eval="1" />
+        <field name="perm_create" eval="0" />
+    </record>
+
+    <record id="rule_slide_slide_visibility_employees" model="ir.rule">
+        <field name="name">
+            Slide: internal user: published employees channel (category or preview)
+        </field>
+        <field name="model_id" ref="website_slides.model_slide_slide" />
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        <field name="domain_force">
+            [
+                ('website_published', '=', True),
+                ('channel_id.website_published', '=', True),
+                ('channel_id.visibility', '=', 'employees'),
+                '|',
+                    ('is_category', '=', True),
+                    ('is_preview', '=', True),
+            ]
+        </field>
+        <field name="perm_unlink" eval="0" />
+        <field name="perm_write" eval="0" />
+        <field name="perm_read" eval="1" />
+        <field name="perm_create" eval="0" />
+    </record>
+
+    <!--
+        "Selected Groups": signed-in users (internal or portal) read published
+        courses that list one of their groups, including implied groups.
+    -->
+    <record id="rule_slide_channel_visibility_groups" model="ir.rule">
+        <field name="name">
+            Channel: portal/user: published selected groups visibility
+        </field>
+        <field name="model_id" ref="website_slides.model_slide_channel" />
+        <field
+            name="groups"
+            eval="[(4, ref('base.group_portal')), (4, ref('base.group_user'))]"
+        />
+        <field name="domain_force">
+            [
+                ('website_published', '=', True),
+                ('visibility', '=', 'groups'),
+                ('visibility_group_ids', 'in', user.all_group_ids.ids),
+            ]
+        </field>
+        <field name="perm_unlink" eval="0" />
+        <field name="perm_write" eval="0" />
+        <field name="perm_read" eval="1" />
+        <field name="perm_create" eval="0" />
+    </record>
+
+    <record id="rule_slide_slide_visibility_groups" model="ir.rule">
+        <field name="name">
+            Slide: portal/user: published selected groups channel (category or preview)
+        </field>
+        <field name="model_id" ref="website_slides.model_slide_slide" />
+        <field
+            name="groups"
+            eval="[(4, ref('base.group_portal')), (4, ref('base.group_user'))]"
+        />
+        <field name="domain_force">
+            [
+                ('website_published', '=', True),
+                ('channel_id.website_published', '=', True),
+                ('channel_id.visibility', '=', 'groups'),
+                ('channel_id.visibility_group_ids', 'in', user.all_group_ids.ids),
+                '|',
+                    ('is_category', '=', True),
+                    ('is_preview', '=', True),
+            ]
+        </field>
+        <field name="perm_unlink" eval="0" />
+        <field name="perm_write" eval="0" />
+        <field name="perm_read" eval="1" />
+        <field name="perm_create" eval="0" />
+    </record>
+</odoo>
