@@ -1,3 +1,6 @@
+# Copyright 2025 Binhex
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
@@ -6,6 +9,11 @@ from odoo.addons.website_slides.tests import common
 
 @tagged("functional", "-at_install", "post_install")
 class TestAttendeesCompletedTime(common.SlidesCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+
     @mute_logger("odoo.models")
     def test_channel_attendees_completed_time(self):
         channel_publisher = self.channel.with_user(self.user_officer)
@@ -52,8 +60,12 @@ class TestAttendeesCompletedTime(common.SlidesCase):
             member_publisher.completed_time, slides_publisher_completed_time
         )
 
-        # Should update completed_time when slide is (un)archived
+        # Archiving a slide unpublishes it (core 19.0+). Unarchiving does not
+        # republish, so completed_time stays excluded until the slide is published.
         self.slide_3.active = True
+        self.assertFalse(self.slide_3.is_published)
+        self.assertEqual(member_emp.completed_time, slides_emp_completed_time)
+        self.slide_3.is_published = True
         slides_emp_completed_time += self.slide_3.completion_time
         self.assertEqual(member_emp.completed_time, slides_emp_completed_time)
         self.assertEqual(
