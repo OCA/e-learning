@@ -1,0 +1,2 @@
+- Rolando Pérez <rrebollo@binhex.cloud> https://binhex.cloud
+- Tiago Chaves <djchavex@users.noreply.github.com>
