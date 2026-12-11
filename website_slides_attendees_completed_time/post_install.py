@@ -4,4 +4,3 @@
 
 def channel_partner_recompute_completion(env):
     env["slide.channel.partner"].search([])._recompute_completion()
-    return
