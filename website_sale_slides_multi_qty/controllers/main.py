@@ -509,7 +509,7 @@ class WebsiteSaleSlides(WebsiteSlides):
             f"&invite_hash={invite_hash}"
         )
         # No user is logged.
-        if request.website.is_public_user():
+        if request.env["website"].is_public_user():
             request.session["invite_partner_id"] = int(invite_partner_id)
             request.session["invite_hash"] = invite_hash
             request.session["show_modal_to_join"] = True
@@ -637,15 +637,20 @@ class WebsiteSaleSlides(WebsiteSlides):
 
     # SLIDE.SLIDE UTILS
 
+    def _fetch_key_slide(self, slide_id):
+        # The public user cannot read the slide, so the standard fetch
+        # reports slide_access before the invitation key is considered.
+        slide = request.env["slide.slide"].sudo().browse(int(slide_id)).exists()
+        if not slide or not slide._is_public_with_key():
+            return request.env["slide.slide"]
+        return slide
+
     @http.route()
     def slide_set_completed(self, slide_id):
         if not request.env["slide.channel"]._has_key_session():
             return super().slide_set_completed(slide_id)
-        fetch_res = self._fetch_slide(slide_id)
-        if fetch_res.get("error"):
-            return fetch_res
-        slide = fetch_res["slide"]
-        if not slide._is_public_with_key():
+        slide = self._fetch_key_slide(slide_id)
+        if not slide:
             return {"error": "slide_access"}
         self._slide_mark_completed(slide)
         next_category = slide._get_next_category()
@@ -658,11 +663,8 @@ class WebsiteSaleSlides(WebsiteSlides):
     def slide_set_uncompleted(self, slide_id):
         if not request.env["slide.channel"]._has_key_session():
             return super().slide_set_uncompleted(slide_id)
-        fetch_res = self._fetch_slide(slide_id)
-        if fetch_res.get("error"):
-            return fetch_res
-        slide = fetch_res["slide"]
-        if not slide._is_public_with_key():
+        slide = self._fetch_key_slide(slide_id)
+        if not slide:
             return {"error": "slide_access"}
         self._slide_mark_uncompleted(slide)
         return {
@@ -674,11 +676,8 @@ class WebsiteSaleSlides(WebsiteSlides):
     def slide_like(self, slide_id, upvote):
         if not request.env["slide.channel"]._has_key_session():
             return super().slide_like(slide_id, upvote)
-        fetch_res = self._fetch_slide(slide_id)
-        if fetch_res.get("error"):
-            return fetch_res
-        slide = fetch_res["slide"]
-        if not slide._is_public_with_key():
+        slide = self._fetch_key_slide(slide_id)
+        if not slide:
             return {"error": "slide_access"}
         if not slide.channel_id.allow_comment:
             return {"error": "channel_comment_disabled"}
@@ -700,11 +699,8 @@ class WebsiteSaleSlides(WebsiteSlides):
     def slide_quiz_submit(self, slide_id, answer_ids):
         if not request.env["slide.channel"]._has_key_session():
             return super().slide_quiz_submit(slide_id, answer_ids)
-        fetch_res = self._fetch_slide(slide_id)
-        if fetch_res.get("error"):
-            return fetch_res
-        slide = fetch_res["slide"]
-        if not slide._is_public_with_key():
+        slide = self._fetch_key_slide(slide_id)
+        if not slide:
             return {"error": "slide_access"}
         if slide.user_has_completed:
             self._channel_remove_session_answers(slide.channel_id, slide)

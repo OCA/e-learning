@@ -1,16 +1,25 @@
-import {Quiz} from "@website_slides/js/slides_course_quiz";
-import {rpc} from "@web/core/network/rpc";
+import {fetchPublicWithKey, runAsMemberWhenKey} from "./public_key_access.esm";
+import {WebsiteSlidesQuiz} from "@website_slides/interactions/slides_course_quiz";
+import {patch} from "@web/core/utils/patch";
 
-Quiz.include({
-    willStart() {
-        const superPromise = this._super(...arguments);
-        const publicKeyPromise = rpc("/slides/is_public_with_key", {});
+patch(WebsiteSlidesQuiz.prototype, {
+    setup() {
+        super.setup();
+        this.isPublicWithKey = false;
+    },
 
-        return Promise.all([superPromise, publicKeyPromise]).then(([result, data]) => {
-            if (data.is_public_with_key) {
-                this.publicUser = false;
-            }
-            return result;
-        });
+    async start() {
+        this.isPublicWithKey = await fetchPublicWithKey();
+        return runAsMemberWhenKey(this.isPublicWithKey, () => super.start());
+    },
+
+    renderValidationInfo() {
+        return runAsMemberWhenKey(this.isPublicWithKey, () =>
+            super.renderValidationInfo()
+        );
+    },
+
+    renderJoinButton() {
+        return runAsMemberWhenKey(this.isPublicWithKey, () => super.renderJoinButton());
     },
 });

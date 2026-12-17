@@ -11,7 +11,7 @@
             </t>
             <div t-if="can_enroll and not show_modal_to_join" class="text-center">
                 <t
-                    t-if="show_identification_form and not request.website.is_public_user()"
+                    t-if="show_identification_form and not request.env['website'].is_public_user()"
                 >
                     <form method="POST" action="/slides/channel/join_with_vat">
                         <input
@@ -50,7 +50,7 @@
                     >Join Course</a>
                 </t>
             </div>
-            <t t-if="show_modal_to_join and request.website.is_public_user()">
+            <t t-if="show_modal_to_join and request.env['website'].is_public_user()">
                 <form method="POST" action="/slides/channel/join_with_id">
                     <input
                         type="hidden"

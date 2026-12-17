@@ -31,16 +31,15 @@ class SlideChannel(models.Model):
                 "=",
                 request.session["identification_number"],
             ),
-            (
-                "invitation_hash",
-                "=",
-                request.session["invite_hash"],
-            ),
             ("active", "=", True),
         ]
         if self:
             domain.append(("channel_id", "in", self.ids))
-        return self.env["slide.channel.partner"].sudo().search(domain)
+        participations = self.env["slide.channel.partner"].sudo().search(domain)
+        invite_hash = request.session["invite_hash"]
+        return participations.filtered(
+            lambda participation: participation._get_invitation_hash() == invite_hash
+        )
 
     def _is_public_with_key(self):
         if not self:

@@ -1,23 +1,32 @@
-import publicWidget from "@web/legacy/js/public/public_widget";
+import {Interaction} from "@web/public/interaction";
+import {registry} from "@web/core/registry";
 
-publicWidget.registry.WebsiteSaleSlidesMultiQtyAccessForm = publicWidget.Widget.extend({
-    selector: 'form[action="/slides/channel/join_with_id"]',
-    events: {
-        "click #toggle_key_access": "_onToggleKeyAccess",
-    },
+export class WebsiteSaleSlidesMultiQtyAccessForm extends Interaction {
+    static selector = 'form[action="/slides/channel/join_with_id"]';
 
-    _onToggleKeyAccess() {
-        this.$("#slide_channel_partner_name")
-            .addClass("d-none")
-            .prop("required", false);
-        this.$("#slide_channel_partner_email")
-            .addClass("d-none")
-            .prop("required", false);
-        this.$("#slide_channel_partner_phone")
-            .addClass("d-none")
-            .prop("required", false);
-        this.$("#terms_and_conditions").addClass("d-none");
-        this.$("#accept_terms").prop("required", false);
-        this.$("#toggle_key_access").addClass("d-none");
-    },
-});
+    dynamicContent = {
+        "#toggle_key_access": {"t-on-click": this.onToggleKeyAccess},
+    };
+
+    onToggleKeyAccess() {
+        for (const inputId of [
+            "slide_channel_partner_name",
+            "slide_channel_partner_email",
+            "slide_channel_partner_phone",
+        ]) {
+            const input = this.el.querySelector(`#${inputId}`);
+            input.classList.add("d-none");
+            input.required = false;
+        }
+        this.el.querySelector("#terms_and_conditions").classList.add("d-none");
+        this.el.querySelector("#accept_terms").required = false;
+        this.el.querySelector("#toggle_key_access").classList.add("d-none");
+    }
+}
+
+registry
+    .category("public.interactions")
+    .add(
+        "website_sale_slides_multi_qty.access_form",
+        WebsiteSaleSlidesMultiQtyAccessForm
+    );

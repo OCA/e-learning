@@ -3,27 +3,40 @@
 
 import * as tourUtils from "@website_sale/js/tours/tour_utils";
 
-import {clickOnElement} from "@website/js/tours/tour_utils";
 import {registry} from "@web/core/registry";
 
 registry.category("web_tour.tours").add("website_sale_slides_order_line_multi_qty", {
     url: "/slides",
     steps: () => [
-        ...tourUtils.addToCart({
-            productName: "Test Channel",
-            search: false,
+        {
+            content: "Open the course",
+            trigger: 'a:contains("Test Channel")',
+            run: "click",
             expectUnloadPage: true,
-        }),
+        },
+        {
+            content: "Add the course to the cart",
+            trigger: 'button[name="add_to_cart"]',
+            run: "click",
+        },
         {
             content: "Wait for the first course to be added",
             trigger: "a sup.my_cart_quantity:text(1)",
         },
-        clickOnElement("Add another course to the cart", "a#add_to_cart"),
+        {
+            content: "Add another course to the cart",
+            trigger: 'button[name="add_to_cart"]',
+            run: "click",
+        },
         {
             content: "Wait for the second course to be added",
             trigger: "a sup.my_cart_quantity:text(2)",
         },
-        clickOnElement("Add one more course to the cart", "a#add_to_cart"),
+        {
+            content: "Add one more course to the cart",
+            trigger: 'button[name="add_to_cart"]',
+            run: "click",
+        },
         tourUtils.goToCart({quantity: 3}),
         tourUtils.goToCheckout(),
     ],

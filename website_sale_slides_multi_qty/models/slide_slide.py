@@ -26,7 +26,8 @@ class SlideSlide(models.Model):
     _inherit = "slide.slide"
 
     def _is_public_with_key(self):
-        return bool(self) and self.channel_id._is_public_with_key()
+        channel = self.sudo().channel_id
+        return bool(channel) and channel._is_public_with_key()
 
     def _compute_user_membership_id(self):
         res = super()._compute_user_membership_id()
@@ -312,6 +313,20 @@ class SlideSlide(models.Model):
             order=order,
             bypass_access=bypass_access,
             **kwargs,
+        )
+
+    def _access_domain(self, operation):
+        domain = super()._access_domain(operation)
+        if operation != "read":
+            return domain
+        participations = self.env["slide.channel"]._get_public_key_participations()
+        if not participations:
+            return domain
+        # Read access is a domain in 20.0. A public invitation key grants
+        # the published lessons of that course.
+        return domain | (
+            Domain("channel_id", "in", participations.channel_id.ids)
+            & Domain("website_published", "=", True)
         )
 
     def _check_access(self, operation):
