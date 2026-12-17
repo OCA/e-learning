@@ -1,0 +1,2 @@
+odoo-addon-website_sale_slides_order_line_link @ git+https://github.com/OCA/e-learning@refs/pull/46/head#subdirectory=website_sale_slides_order_line_link
+odoo-addon-website_sale_slides_multi_qty @ git+https://github.com/OCA/e-learning@refs/pull/47/head#subdirectory=website_sale_slides_multi_qty
