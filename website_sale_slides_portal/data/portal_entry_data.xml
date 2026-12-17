@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <record id="portal_courses" model="portal.entry">
+        <field name="name">Courses</field>
+        <field name="description">Information about courses and participations.</field>
+        <field name="url">/my/courses</field>
+        <field
+            name="image"
+            type="bytes"
+            file="website_sale_slides_portal/static/src/img/courses.svg"
+        />
+        <field name="placeholder_count">courses_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="30" />
+    </record>
+</odoo>
