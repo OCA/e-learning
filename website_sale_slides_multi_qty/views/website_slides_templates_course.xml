@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2025 Tecnativa - Pilar Vargas
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
@@ -69,26 +69,26 @@
                         t-att-value="request.session.get('invite_hash')"
                     />
                     <input
-                        type="text"
                         id="slide_channel_partner_name"
-                        name="slide_channel_partner_name"
                         class="form-control my-2"
+                        type="text"
+                        name="slide_channel_partner_name"
                         placeholder="Enter your first and last name"
                         required="required"
                     />
                     <input
-                        type="email"
                         id="slide_channel_partner_email"
-                        name="slide_channel_partner_email"
                         class="form-control my-2"
+                        type="email"
+                        name="slide_channel_partner_email"
                         placeholder="Enter your email"
                         required="required"
                     />
                     <input
-                        type="tel"
                         id="slide_channel_partner_phone"
-                        name="slide_channel_partner_phone"
                         class="form-control my-2"
+                        type="tel"
+                        name="slide_channel_partner_phone"
                         placeholder="Enter your phone"
                         required="required"
                     />
@@ -102,11 +102,11 @@
                     <!-- Terms and conditions -->
                     <div id="terms_and_conditions" class="form-check my-2 text-start">
                         <input
-                            type="checkbox"
                             id="accept_terms"
+                            class="form-check-input"
+                            type="checkbox"
                             name="accept_terms"
                             required="required"
-                            class="form-check-input"
                         />
                         <label for="accept_terms" class="form-check-label">
                             I accept the <a
@@ -117,14 +117,14 @@
                     </div>
                     <div class="d-grid gap-2">
                         <button
-                            type="submit"
                             id="join_course_submit"
                             class="btn btn-primary"
+                            type="submit"
                         >Join Course</button>
                         <a
-                            role="button"
                             id="toggle_key_access"
                             class="btn btn-secondary"
+                            role="button"
                         >I have already joined</a>
                     </div>
                 </form>

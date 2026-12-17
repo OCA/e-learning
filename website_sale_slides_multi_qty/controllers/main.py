@@ -516,8 +516,9 @@ class WebsiteSaleSlides(WebsiteSlides):
             return request.redirect(redirect_url)
         channel = invite_values["invite_channel"]
         enroll = channel.sudo().channel_partner_ids.filtered(
-            lambda participation: participation.partner_id
-            == request.env.user.partner_id
+            lambda participation: (
+                participation.partner_id == request.env.user.partner_id
+            )
         )
         if request.env.user.partner_id.id != int(invite_partner_id) and not enroll:
             if not request.env.user.partner_id.vat:
@@ -620,13 +621,12 @@ class WebsiteSaleSlides(WebsiteSlides):
             return {"invite_error": "expired"}
         if not consteq(channel_partner_sudo._get_invitation_hash(), invite_hash):
             return {"invite_error": "hash_fail"}
-        if channel_partner_sudo.member_status == "invited":
-            if (
-                not channel_partner_sudo.last_invitation_date
-                or channel_partner_sudo.last_invitation_date + relativedelta(months=3)
-                < fields.Datetime.now()
-            ):
-                return {"invite_error": "expired"}
+        if channel_partner_sudo.member_status == "invited" and (
+            not channel_partner_sudo.last_invitation_date
+            or channel_partner_sudo.last_invitation_date + relativedelta(months=3)
+            < fields.Datetime.now()
+        ):
+            return {"invite_error": "expired"}
         return {
             "invite_channel": channel_sudo,
             "invite_channel_partner": channel_partner_sudo,
