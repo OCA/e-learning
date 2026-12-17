@@ -15,6 +15,7 @@ class TestWebsiteSaleSlidesOrderLineLink(common.SlidesCase):
                 "standard_price": 100,
                 "list_price": 150,
                 "type": "service",
+                "service_tracking": "course",
                 "invoice_policy": "order",
                 "is_published": True,
             }
@@ -41,7 +42,10 @@ class TestWebsiteSaleSlidesOrderLineLink(common.SlidesCase):
         sale_order.action_confirm()
         self.assertIn(self.customer.id, self.channel.channel_partner_ids.partner_id.ids)
         sale_line = sale_order.order_line
-        course_access = self.channel.channel_partner_ids.filtered(
-            lambda x: x.partner_id == self.customer
+        course_access = self.env["slide.channel.partner"].search(
+            [
+                ("channel_id", "=", self.channel.id),
+                ("partner_id", "=", self.customer.id),
+            ]
         )
         self.assertIn(sale_line, course_access.sale_order_line_ids)
