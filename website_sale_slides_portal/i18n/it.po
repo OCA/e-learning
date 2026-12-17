@@ -78,9 +78,3 @@ msgstr "Totale"
 #: model_terms:ir.ui.view,arch_db:website_sale_slides_portal.portal_my_courses
 msgid "Used"
 msgstr "Usato"
-
-#~ msgid "Go to course"
-#~ msgstr "Vai al corso"
-
-#~ msgid "Invitation Link"
-#~ msgstr "Collegamento invito"

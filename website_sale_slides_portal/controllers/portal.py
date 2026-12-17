@@ -34,14 +34,10 @@ class CoursesCustomerPortal(CustomerPortal):
         )
         return base & (multi | individual)
 
-    def _prepare_home_portal_values(self, counters):
-        values = super()._prepare_home_portal_values(counters)
-        if "courses_count" in counters:
-            domain = self._prepare_courses_domain()
-            values["courses_count"] = (
-                request.env["slide.channel.partner"].sudo().search_count(domain)
-            )
-        return values
+    def _prepare_portal_counter_values(self, counter):
+        if counter == "courses_count":
+            return "slide.channel.partner", self._prepare_courses_domain(), "sudo"
+        return super()._prepare_portal_counter_values(counter)
 
     def _get_courses_searchbar_sortings(self):
         return {
