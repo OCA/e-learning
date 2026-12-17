@@ -83,11 +83,15 @@ class TestWebsiteSaleSlidesSurveyMultiQty(BaseCommon):
         self.certification_slide.with_user(
             self.certification_user
         )._generate_certification_url()
-        user_input = self.env["survey.user_input"].search(
-            [
-                ("slide_id", "=", self.certification_slide.id),
-                ("channel_partner_id", "=", self.channel_partner.id),
-            ]
+        user_input = (
+            self.env["survey.user_input"]
+            .sudo()
+            .search(
+                [
+                    ("slide_id", "=", self.certification_slide.id),
+                    ("channel_partner_id", "=", self.channel_partner.id),
+                ]
+            )
         )
         self.assertEqual(len(user_input), 1)
         self.assertEqual(user_input.channel_partner_id, self.channel_partner)
@@ -108,11 +112,11 @@ class TestWebsiteSaleSlidesSurveyMultiQty(BaseCommon):
         self.certification_slide.with_user(
             self.certification_user
         )._generate_certification_url()
-        user_input = self.slide_partner.user_input_ids
+        user_input = self.slide_partner.sudo().user_input_ids
         certification_url = self.certification_slide.with_user(
             self.certification_user
         )._generate_certification_url()
-        self.assertEqual(self.slide_partner.user_input_ids, user_input)
+        self.assertEqual(self.slide_partner.sudo().user_input_ids, user_input)
         self.assertEqual(
             certification_url[self.certification_slide.id],
             user_input.get_start_url(),

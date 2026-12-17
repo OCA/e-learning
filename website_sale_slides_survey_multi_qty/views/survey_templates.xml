@@ -4,12 +4,12 @@
 <odoo>
     <template id="survey_fill_form_done" inherit_id="survey.survey_fill_form_done">
         <xpath
-            expr="//div[a[contains(@t-att-href, '/survey/%s/get_certification')]]"
+            expr="//a[contains(@t-att-href, '/survey/%s/get_certification')]"
             position="attributes"
         >
-            <attribute
-                name="t-if"
-            >survey.certification and not website.is_public_user()</attribute>
+            <attribute name="t-if">
+                survey.certification and answer.scoring_success and not request.env['website'].is_public_user()
+            </attribute>
         </xpath>
     </template>
 </odoo>
