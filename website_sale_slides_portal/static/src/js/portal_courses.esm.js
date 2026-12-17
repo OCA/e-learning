@@ -1,7 +1,7 @@
 import {Interaction} from "@web/public/interaction";
-import {registry} from "@web/core/registry";
 import {_t} from "@web/core/l10n/translation";
 import {browser} from "@web/core/browser/browser";
+import {registry} from "@web/core/registry";
 
 export class CopyInvitationLink extends Interaction {
     static selector = ".js_copy_invitation_link";
